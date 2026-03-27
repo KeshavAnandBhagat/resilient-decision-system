@@ -1,0 +1,12 @@
+# Python environment
+venv/
+env/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+.env
+
+# OS generated files
+.DS_Store
+Thumbs.db

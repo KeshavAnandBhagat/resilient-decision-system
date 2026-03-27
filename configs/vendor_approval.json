@@ -1,0 +1,38 @@
+{
+  "workflow_id": "vendor_approval",
+  "description": "Standard workflow for approving new financial vendors",
+  "stages": [
+    {
+      "stage_id": "mandatory_checks",
+      "type": "rules_evaluation",
+      "rules": [
+        {
+          "rule_id": "rule_revenue",
+          "field": "revenue",
+          "operator": "greater_than_or_equal",
+          "value": 500000,
+          "on_fail": "reject",
+          "failure_reason": "Revenue below minimum threshold"
+        },
+        {
+          "rule_id": "rule_country",
+          "field": "country_code",
+          "operator": "in",
+          "value": ["IN", "US", "UK"],
+          "on_fail": "manual_review",
+          "failure_reason": "Out of standard operating zones"
+        }
+      ]
+    },
+    {
+      "stage_id": "external_kyc",
+      "type": "external_dependency",
+      "endpoint": "simulator://kyc_check",
+      "retry_policy": {
+        "max_attempts": 3,
+        "backoff_multiplier": 1
+      },
+      "on_failure": "retry"
+    }
+  ]
+}
